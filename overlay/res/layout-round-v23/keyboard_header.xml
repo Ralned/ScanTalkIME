@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout android:orientation="vertical" android:background="#111" android:layout_width="match_parent" android:layout_height="30.0dp"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <RelativeLayout android:orientation="horizontal" android:id="@id/ll_extract_edit_text" android:layout_width="match_parent" android:layout_height="match_parent">
+        <com.iflytek.inputmethod.input.view.display.impl.FlyExtractEditText android:theme="@style/EditTextStyle" android:textSize="16.0sp" android:textColor="@android:color/white" android:textColorHint="#66ffffff" android:gravity="center_vertical" android:id="@id/extract_edit_text" android:paddingLeft="5.0dp" android:paddingRight="5.0dp" android:layout_width="match_parent" android:layout_height="match_parent" android:layout_toStartOf="@id/view_separate" android:paddingHorizontal="5.0dp" />
+        <View android:id="@id/view_separate" android:background="@android:color/white" android:layout_width="0.5dp" android:layout_height="18.0dp" android:layout_centerVertical="true" android:layout_toStartOf="@id/btn_send" />
+        <ImageButton android:id="@id/btn_send" android:background="@null" android:layout_width="53.0dp" android:layout_height="match_parent" android:src="@drawable/ic_send" android:layout_alignParentEnd="true" />
+    </RelativeLayout>
+    <ImageView android:layout_width="16.5dp" android:layout_height="12.0dp" android:src="@drawable/ic_iflytek" android:alpha="0.1" android:layout_marginEnd="13.0dp" android:layout_alignParentEnd="true" />
+</RelativeLayout>

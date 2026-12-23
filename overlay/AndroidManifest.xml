@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="com.huixia.scanime">
+    <uses-permission android:name="android.permission.RECORD_AUDIO"/>
+    <uses-permission android:name="android.permission.CAMERA"/>
+    <uses-permission android:name="android.permission.KILL_BACKGROUND_PROCESSES"/>
+    <uses-permission android:name="android.permission.FORCE_STOP_PACKAGES"/>
+    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE"/>
+    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE"/>
+    <uses-permission android:name="android.permission.INTERNET"/>
+    <uses-permission android:name="android.permission.WAKE_LOCK"/>
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE"/>
+    <uses-permission android:name="android.permission.ACCESS_WIFI_STATE"/>
+    <uses-permission android:name="android.permission.READ_PHONE_STATE"/>
+    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES"/>
+    <uses-permission android:name="android.permission.BLUETOOTH"/>
+    <queries>
+        <package android:name="com.spen"/>
+        <package android:name="com.dosmono.sdk1"/>
+        <package android:name="com.jxw.souti"/>
+    </queries>
+    <application android:allowBackup="false" android:icon="@drawable/app_high_icon" android:label="@string/app_name" android:name="com.iflytek.inputmethod.wear.FlyApp" android:supportsRtl="true">
+        <meta-data android:name="com.google.android.wearable.standalone" android:value="true"/>
+        <meta-data android:name="design_width_in_dp" android:value="480"/>
+        <meta-data android:name="design_height_in_dp" android:value="270"/>
+        <service android:exported="true" android:icon="@drawable/app_high_icon" android:label="@string/app_name" android:name="com.huixia.scanime.ScanFlyIME" android:permission="android.permission.BIND_INPUT_METHOD" android:taskAffinity="com.iflytek.inputmethod">
+            <intent-filter android:priority="100">
+                <action android:name="android.view.InputMethod"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+            </intent-filter>
+            <meta-data android:name="android.view.im" android:resource="@xml/input_method"/>
+        </service>
+        <activity android:excludeFromRecents="true" android:exported="true" android:label="@string/app_name" android:name="com.huixia.scanime.SetupActivity" android:theme="@android:style/Theme.DeviceDefault.Light.NoActionBar">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity>
+        <activity android:configChanges="keyboardHidden|orientation|screenSize" android:excludeFromRecents="true" android:exported="false" android:label="@string/app_name" android:name="com.huixia.scanime.ScanActivity" android:screenOrientation="sensorLandscape" android:theme="@android:style/Theme.DeviceDefault.NoActionBar" android:windowSoftInputMode="stateAlwaysHidden|adjustResize"/>
+        <activity android:excludeFromRecents="true" android:exported="true" android:label="@string/app_name" android:name="com.huixia.scanime.InputTestActivity" android:theme="@android:style/Theme.DeviceDefault.Light.NoActionBar" android:windowSoftInputMode="stateAlwaysVisible|adjustResize"/>
+        <provider android:authorities="com.huixia.scanime.fileprovider" android:exported="false" android:grantUriPermissions="true" android:name="android.support.v4.content.FileProvider">
+            <meta-data android:name="android.support.FILE_PROVIDER_PATHS" android:resource="@xml/file_paths"/>
+        </provider>
+        <activity android:configChanges="keyboardHidden|navigation|orientation|screenSize" android:excludeFromRecents="true" android:exported="true" android:name="com.iflytek.inputmethod.wear.LauncherSettingsActivity" android:screenOrientation="portrait" android:theme="@style/Theme_NoActionBar_Swipe" android:windowSoftInputMode="stateAlwaysHidden"/>
+        <activity android:configChanges="keyboardHidden|navigation|orientation|screenSize" android:excludeFromRecents="true" android:name="com.iflytek.inputmethod.wear.DetailSettingsActivity" android:screenOrientation="portrait" android:theme="@style/Theme_NoActionBar_Swipe" android:windowSoftInputMode="stateAlwaysHidden"/>
+        <activity android:configChanges="keyboardHidden|navigation|orientation|screenSize" android:excludeFromRecents="true" android:name="com.iflytek.inputmethod.wear.SpeechSettingsActivity" android:screenOrientation="portrait" android:theme="@style/Theme_NoActionBar_Swipe" android:windowSoftInputMode="stateAlwaysHidden"/>
+        <activity android:configChanges="keyboardHidden|navigation|orientation|screenSize" android:excludeFromRecents="true" android:name="com.iflytek.inputmethod.wear.WizardActivity" android:screenOrientation="portrait" android:theme="@style/Theme_NoActionBar_Swipe" android:windowSoftInputMode="stateAlwaysHidden"/>
+        <activity android:configChanges="keyboardHidden|navigation|orientation|screenSize" android:excludeFromRecents="true" android:name="com.iflytek.inputmethod.wear.SettingsActivity" android:screenOrientation="portrait" android:taskAffinity=".settings" android:theme="@style/Theme_NoActionBar_Swipe" android:windowSoftInputMode="stateAlwaysHidden"/>
+        <activity android:configChanges="keyboardHidden|navigation|orientation|screenSize" android:excludeFromRecents="true" android:name="com.iflytek.inputmethod.wear.FeedBackActivity" android:screenOrientation="portrait" android:taskAffinity=".feedback" android:theme="@style/Theme_NoActionBar_Swipe" android:windowSoftInputMode="stateAlwaysHidden"/>
+        <activity android:configChanges="keyboardHidden|navigation|orientation|screenSize" android:excludeFromRecents="true" android:name="com.iflytek.inputmethod.wear.AboutActivity" android:screenOrientation="portrait" android:theme="@style/Theme_NoActionBar_Swipe" android:windowSoftInputMode="stateAlwaysHidden"/>
+        <activity android:configChanges="keyboardHidden|navigation|orientation|screenSize" android:excludeFromRecents="true" android:name="com.iflytek.inputmethod.wear.RecogSettingsActivity" android:screenOrientation="portrait" android:theme="@style/Theme_NoActionBar_Swipe" android:windowSoftInputMode="stateAlwaysHidden"/>
+        <activity android:configChanges="keyboardHidden|navigation|orientation|screenSize" android:excludeFromRecents="true" android:name="com.iflytek.inputmethod.wear.WebViewActivity" android:screenOrientation="portrait" android:theme="@style/Theme_NoActionBar_Swipe" android:windowSoftInputMode="stateAlwaysHidden"/>
+        <activity android:excludeFromRecents="true" android:launchMode="singleInstance" android:name="com.iflytek.inputmethod.depend.permission.PermissionActivity" android:resizeableActivity="true" android:screenOrientation="portrait" android:theme="@style/Transparent_No_Animation_activity"/>
+        <meta-data android:name="LogConfiguration" android:value="com.iflytek.inputmethod.depend.log.LogConfigImpl"/>
+        <meta-data android:name="android.support.VERSION" android:value="26.0.0"/>
+        <service android:exported="false" android:name="com.iflytek.inputmethod.aitalk.impl.AitalkService">
+            <intent-filter>
+                <action android:name="com.iflytek.enginesdk.aitalk"/>
+            </intent-filter>
+        </service>
+        <provider android:authorities="com.huixia.scanime.autosize-init-provider" android:exported="false" android:multiprocess="true" android:name="me.jessyan.autosize.InitProvider"/>
+        <activity android:exported="true" android:name="com.iflytek.crashcollect.notifier.CrashDetailActivity" android:screenOrientation="portrait"/>
+        <activity android:exported="true" android:name="com.iflytek.crashcollect.notifier.CrashListActivity" android:screenOrientation="portrait"/>
+    </application>
+</manifest>

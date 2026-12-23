@@ -1,0 +1,25 @@
+﻿FILE dist/ScanTalk-v1.0.0.apk (documented build; not committed)
+SIZE 13752045
+SHA256 3856824AA49FFD8589241FE1C45A699115BA86D669D717609E67C69957A89332
+STATUS VERIFIED_ON_DEVICE (VORMOR-X12, 2026-12-23)
+=== aapt badging ===
+package: name='com.huixia.scanime' versionCode='10006' versionName='1.0.0'
+sdkVersion:'19'
+targetSdkVersion:'26'
+application-label:'ScanTalk'
+provides-component:'ime'
+native-code: 'armeabi'
+=== apksigner ===
+Verifies
+Verified using v1 scheme (JAR signing): true
+Verified using v2 scheme (APK Signature Scheme v2): true
+Verified using v3 scheme (APK Signature Scheme v3): true
+Verified using v3.1 scheme (APK Signature Scheme v3.1): false
+Signer #1 certificate SHA-256 digest: 4af348256e5a40fd95ad77b490f8f87cd1744063d14ba10e4e4631307b0108be
+ZIPALIGN_EXIT 0
+=== dex ===
+method_ids_size     : 19807
+class_defs_size     : 2437
+=== device (adb) ===
+install -r: Success; versionCode=10006; versionName=1.0.0; label ScanTalk
+Setup title and portrait selector message use ScanTalk
